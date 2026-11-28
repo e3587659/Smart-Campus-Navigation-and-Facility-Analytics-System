@@ -1,5 +1,5 @@
 #include "CampusGraph.h"
-
+#include <iostream>
 int main() {
     CampusGraph graph;
 
@@ -20,14 +20,14 @@ int main() {
 
     graph.displayAdjacencyList();
     graph.displayReachableBuildings(" library ");
-    graph.addBuilding("  library  ");
+    std::cout << graph.addBuilding("   ") << "\n";
+    std::cout << graph.addBuilding("  library  ") << "\n";
     graph.displayReachableBuildings("Hospital");
     graph.displayReachableBuildings("Parking");
     graph.displayShortestPath("Library", "GYM");
     graph.displayShortestPath("Library", "Library");
     graph.displayShortestPath("Library", "Parking");
     graph.displayConnectivityReport();
-    graph.addBuilding("   ");
 
     CampusGraph emptyGraph;
     emptyGraph.displayAdjacencyList();

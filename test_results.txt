@@ -20,3 +20,26 @@ Milestone 1 Test Results
 17 | preorder               | correct order     | correct order     | PASS
 18 | menu: abc, 42, blank   | error             | error             | PASS
 19 | 0                      | exits             | exits             | PASS
+
+Final Project Test Results
+
+Member B - Standalone Campus Graph Testing
+
+#  | Description          | Input              | Expected        | Actual          | Result
+20 | Graph counts         | Test graph         | 5 nodes/5 edges | 5 nodes/5 edges | PASS
+21 | Duplicate building   | "  library  "      | Rejected        | Rejected        | PASS
+22 | Empty building       | "   "              | Rejected        | Rejected        | PASS
+23 | Duplicate connection | library to UNION   | Rejected        | Not added       | PASS
+24 | BFS reachability     | Library            | 4 of 5          | 4 of 5          | PASS
+25 | Isolated building    | Parking            | 1 of 5          | 1 of 5          | PASS
+26 | Invalid BFS start    | Hospital           | Error           | Error           | PASS
+27 | Shortest path        | Library to Gym     | 2 connections   | 2 connections   | PASS
+28 | Equal shortest paths | Library to Gym     | Via Union       | Via Union       | PASS
+29 | Same building path   | Library to Library | 0 connections   | 0 connections   | PASS
+30 | Unreachable path     | Library to Parking | No path         | No path         | PASS
+31 | Invalid destination  | Library to Hospital| Error           | Error           | PASS
+32 | Invalid start        | Hospital to Library| Error           | Error           | PASS
+33 | Isolated buildings   | Connectivity report| Parking         | Parking         | PASS
+34 | Highest degree tie   | Connectivity report| Union, Science  | Union, Science  | PASS
+35 | Connected components | Connectivity report| 2 components    | 2 components    | PASS
+36 | Empty graph          | Connectivity report| 0 nodes/0 edges | 0 nodes/0 edges | PASS
