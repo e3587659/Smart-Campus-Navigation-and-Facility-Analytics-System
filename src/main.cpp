@@ -1,6 +1,8 @@
-// 
+
+#include <fstream>
 #include <iostream>
 #include <string>
+#include <vector>
 #include "CampusGraph.h"
 #include "DepartmentTree.h"
 #include "FacilityManager.h"
@@ -70,6 +72,37 @@ static bool readName(const std::string& prompt, std::string& out) {
 }
 
 // 
+static void loadDepartments(DepartmentTree& tree, const std::string& path, const std::string& fileLabel) {
+    std::ifstream in(path);
+    if (!in) {
+        std::cout << "Error: cannot open " << path << ". Treating it as empty.\n";
+        std::cout << "Loaded " << fileLabel << ": 0 accepted, 0 rejected\n";
+        return;
+    }
+    int accepted = 0, rejected = 0, lineNumber = 0;
+    std::string line;
+    while (std::getline(in, line)) {
+        lineNumber++;
+        std::string t = trim(line);
+        if (isSkippableLine(t)) continue;
+        std::vector<std::string> f = splitPipe(t);
+        std::string reason;
+        if (f.size() != 2) {
+            reason = "expected 2 fields but found " + std::to_string(f.size());
+        } else if (f[0].empty() || f[1].empty()) {
+            reason = "empty required field";
+        } else if (!tree.loadRecord(f[0], f[1], reason)) {
+        } else {
+            accepted++;
+            continue;
+        }
+        printWarning(fileLabel, lineNumber, reason);
+        rejected++;
+    }
+    std::cout << "Loaded " << fileLabel << ": " << accepted << " accepted, " << rejected << " rejected\n";
+}
+
+// 
 int main(int argc, char* argv[]) {
     std::string dataDir = (argc > 1) ? argv[1] : "data";
     if (!dataDir.empty() && dataDir.back() == '/') dataDir.pop_back();
@@ -81,7 +114,7 @@ int main(int argc, char* argv[]) {
     campusGraph.loadBuildings(dataDir + "/buildings.txt", "buildings.txt");
     campusGraph.loadConnections(dataDir + "/connections.txt", "connections.txt");
     facilities.load(dataDir + "/facilities.txt", "facilities.txt", campusGraph.getBuildings());
-    departments.loadFromFile(dataDir + "/departments.txt", "departments.txt");
+    loadDepartments(departments, dataDir + "/departments.txt", "departments.txt");
 
     while (true) {
         displayMenu();
@@ -125,8 +158,8 @@ int main(int argc, char* argv[]) {
                 if (!readName("Enter new department name: ", name)) break;
                 bool wasEmpty = departments.isEmpty();
                 if (!wasEmpty && !readName("Enter parent department: ", parent)) break;
-                std::string reason = departments.addDepartment(name, parent);
-                if (reason.empty()) {
+                std::string reason;
+                if (departments.addFromMenu(name, parent, reason)) {
                     std::cout << "Added " << name
                               << (wasEmpty ? " as the root department." : " under " + parent + ".")
                               << " (memory only; departments.txt is not changed)\n";
@@ -136,19 +169,19 @@ int main(int argc, char* argv[]) {
                 break;
             }
             case 10:
-                if (readName("Enter department name: ", name)) departments.displaySearchResult(name);
+                if (readName("Enter department name: ", name)) departments.searchAndDisplay(name);
                 break;
             case 11:
                 departments.displayHierarchy();
                 break;
             case 12:
-                departments.preorderTraversal();
+                departments.displayPreorder();
                 break;
             case 13:
-                departments.postorderTraversal();
+                departments.displayPostorder();
                 break;
             case 14:
-                departments.levelOrderTraversal();
+                departments.displayLevelOrder();
                 break;
             case 15:
                 departments.displayStatistics();
