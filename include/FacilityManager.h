@@ -1,3 +1,4 @@
+// 
 #ifndef FACILITY_MANAGER_H
 #define FACILITY_MANAGER_H
 
@@ -19,6 +20,9 @@ public:
 
     void displayAll() const;
     void searchById(const std::string& input) const;
+    void searchByName(const std::string& input) const;
+    void searchByCategory(const std::string& input) const;
+    void displayCategoryReport() const;
 
     static bool isValidIdFormat(const std::string& id);
 
