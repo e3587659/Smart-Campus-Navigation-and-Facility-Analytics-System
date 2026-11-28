@@ -9,6 +9,7 @@ int main() {
     graph.addBuilding("Gym");
     graph.addBuilding("Parking");
     graph.displayShortestPath("Library", "Hospital");
+    graph.displayShortestPath("Hospital", "Library");
 
     graph.addConnection("Library", "Union");
     graph.addConnection(" library ", "UNION");

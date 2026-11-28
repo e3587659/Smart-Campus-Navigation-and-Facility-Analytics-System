@@ -244,8 +244,12 @@ void CampusGraph::displayShortestPath(const std::string& startBuilding, const st
     int startIndex = findIndex(startBuilding);
     int endIndex = findIndex(endBuilding);
 //Stops if either building does not exist//
-    if (startIndex == -1 || endIndex == -1) {
-        std::cout << "Error: One or both buildings not found.\n";
+    if (startIndex == -1) {
+        std::cout << "Error: Starting building " << startBuilding << " not found.\n";
+        return;
+    }
+    if (endIndex == -1) {
+        std::cout << "Error: Destination building " << endBuilding << " not found.\n";
         return;
     }
 //Prepares BFS//
