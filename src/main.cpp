@@ -1,3 +1,4 @@
+// 
 #include <iostream>
 #include <string>
 #include "CampusGraph.h"
@@ -6,23 +7,33 @@
 #include "FileHelp.h"
 
 static const int MENU_MIN = 0;
-static const int MENU_MAX = 9;
+static const int MENU_MAX = 17;
 
+// 
 static void displayMenu() {
-    std::cout << "\n===== Smart Campus Navigation (Milestone 1) =====\n"
+    std::cout << "\n===== Smart Campus Navigation =====\n"
               << "1. View all facilities\n"
               << "2. Search facility by ID\n"
-              << "3. View campus graph\n"
-              << "4. Display graph counts and degrees\n"
-              << "5. Find reachable buildings (BFS)\n"
-              << "6. Add department\n"
-              << "7. Search department\n"
-              << "8. Display department hierarchy\n"
-              << "9. Run preorder traversal\n"
+              << "3. Search facility by name\n"
+              << "4. Search facility by category\n"
+              << "5. View campus graph\n"
+              << "6. Display graph counts and degrees\n"
+              << "7. Find reachable buildings (BFS)\n"
+              << "8. Find shortest path (BFS)\n"
+              << "9. Add department\n"
+              << "10. Search department\n"
+              << "11. Display department hierarchy\n"
+              << "12. Preorder traversal\n"
+              << "13. Postorder traversal\n"
+              << "14. Level-order traversal\n"
+              << "15. Department statistics\n"
+              << "16. Facility category report\n"
+              << "17. Graph connectivity report\n"
               << "0. Exit\n"
               << "Enter choice: ";
 }
 
+// 
 static int readMenuChoice() {
     std::string line;
     if (!std::getline(std::cin, line)) return -2;
@@ -46,6 +57,7 @@ static int readMenuChoice() {
     return std::stoi(line);
 }
 
+// 
 static bool readName(const std::string& prompt, std::string& out) {
     std::cout << prompt;
     if (!std::getline(std::cin, out)) out = "";
@@ -57,6 +69,7 @@ static bool readName(const std::string& prompt, std::string& out) {
     return true;
 }
 
+// 
 int main(int argc, char* argv[]) {
     std::string dataDir = (argc > 1) ? argv[1] : "data";
     if (!dataDir.empty() && dataDir.back() == '/') dataDir.pop_back();
@@ -88,16 +101,27 @@ int main(int argc, char* argv[]) {
                 if (readName("Enter facility ID: ", name)) facilities.searchById(name);
                 break;
             case 3:
-                campusGraph.displayAdjacencyList();
+                if (readName("Enter facility name: ", name)) facilities.searchByName(name);
                 break;
             case 4:
-                campusGraph.displayCountsAndDegrees();
+                if (readName("Enter category: ", name)) facilities.searchByCategory(name);
                 break;
             case 5:
+                campusGraph.displayAdjacencyList();
+                break;
+            case 6:
+                campusGraph.displayCountsAndDegrees();
+                break;
+            case 7:
                 if (readName("Enter starting building: ", name))
                     campusGraph.displayReachableBuildings(name);
                 break;
-            case 6: {
+            case 8:
+                if (readName("Enter starting building: ", name) &&
+                    readName("Enter destination building: ", parent))
+                    campusGraph.displayShortestPath(name, parent);
+                break;
+            case 9: {
                 if (!readName("Enter new department name: ", name)) break;
                 bool wasEmpty = departments.isEmpty();
                 if (!wasEmpty && !readName("Enter parent department: ", parent)) break;
@@ -111,14 +135,29 @@ int main(int argc, char* argv[]) {
                 }
                 break;
             }
-            case 7:
+            case 10:
                 if (readName("Enter department name: ", name)) departments.displaySearchResult(name);
                 break;
-            case 8:
+            case 11:
                 departments.displayHierarchy();
                 break;
-            case 9:
+            case 12:
                 departments.preorderTraversal();
+                break;
+            case 13:
+                departments.postorderTraversal();
+                break;
+            case 14:
+                departments.levelOrderTraversal();
+                break;
+            case 15:
+                departments.displayStatistics();
+                break;
+            case 16:
+                facilities.displayCategoryReport();
+                break;
+            case 17:
+                campusGraph.displayConnectivityReport();
                 break;
             case 0:
                 std::cout << "Goodbye!\n";
