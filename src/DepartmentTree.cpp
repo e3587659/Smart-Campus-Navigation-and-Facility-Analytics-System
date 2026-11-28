@@ -79,7 +79,7 @@ int DepartmentTree::getDepth(const DepartmentNode* target) const {
     return depth;
 }
 
-// Validates and inserts a department record from departments.txt; sets errorReason if rejected.
+// Validates and inserts a department record. Sets errorReason if rejected.
 bool DepartmentTree::loadRecord(const std::string& deptName, const std::string& parentName, std::string& errorReason) {
     std::string deptKey = normalizeKey(deptName);
     if (deptKey.empty()) {
@@ -121,7 +121,7 @@ bool DepartmentTree::loadRecord(const std::string& deptName, const std::string& 
     return true;
 }
 
-// Adds a department in memory from the menu; creates root directly if empty or requires an existing parent.
+// Adds a department in memory from the menu. Creates root directly if empty or requires an existing parent.
 bool DepartmentTree::addFromMenu(const std::string& deptName, const std::string& parentName, std::string& errorReason) {
     std::string deptKey = normalizeKey(deptName);
     if (deptKey.empty()) {
@@ -207,7 +207,7 @@ void DepartmentTree::displayHierarchy() const {
     displayHierarchyHelper(root, 0);
 }
 
-// Collects department names in preorder (node first, then children in insertion order).
+// Collects department names in preorder.
 void DepartmentTree::preorderHelper(const DepartmentNode* node, std::vector<std::string>& result) const {
     if (node == nullptr) {
         return;
@@ -235,7 +235,7 @@ void DepartmentTree::displayPreorder() const {
     std::cout << "\n";
 }
 
-// Collects department names in postorder (children in insertion order first, then node).
+// Collects department names in postorder.
 void DepartmentTree::postorderHelper(const DepartmentNode* node, std::vector<std::string>& result) const {
     if (node == nullptr) {
         return;
@@ -291,7 +291,7 @@ void DepartmentTree::displayLevelOrder() const {
     std::cout << "\n";
 }
 
-// Counts total nodes and leaf nodes (nodes with zero children) across the subtree.
+// Counts total nodes and leaf nodes across the subtree.
 void DepartmentTree::countNodesAndLeaves(const DepartmentNode* node, int& totalCount, int& leafCount) const {
     if (node == nullptr) {
         return;
@@ -305,7 +305,7 @@ void DepartmentTree::countNodesAndLeaves(const DepartmentNode* node, int& totalC
     }
 }
 
-// Calculates tree height in edges from root to deepest leaf (0 for a single-node root tree).
+// Calculates tree height in edges from root to deepest leaf.
 int DepartmentTree::calculateHeight(const DepartmentNode* node) const {
     if (node == nullptr || node->children.empty()) {
         return 0;
@@ -320,7 +320,7 @@ int DepartmentTree::calculateHeight(const DepartmentNode* node) const {
     return 1 + maxChildHeight;
 }
 
-// Displays total departments, leaf count, and tree height (or 0, 0, N/A if the tree is empty).
+// Displays total departments, leaf count, and tree height.
 void DepartmentTree::displayStatistics() const {
     if (isEmpty()) {
         std::cout << "No departments are loaded.\n";
