@@ -1,11 +1,14 @@
+
 #include "FacilityManager.h"
 #include "FileHelp.h"
 #include <cctype>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 
 static const size_t FACILITY_FIELDS = 4;
 
+// 
 bool FacilityManager::isValidIdFormat(const std::string& id) {
     if (id.size() != 4 || id[0] != 'F') return false;
     for (size_t i = 1; i < id.size(); i++) {
@@ -14,6 +17,7 @@ bool FacilityManager::isValidIdFormat(const std::string& id) {
     return true;
 }
 
+// 
 void FacilityManager::printSummary(const std::string& fileLabel,
                                    int accepted, int rejected) const {
     std::cout << "Loaded " << fileLabel << ": " << accepted << " accepted, "
@@ -22,6 +26,7 @@ void FacilityManager::printSummary(const std::string& fileLabel,
               << ", collisions: " << idTable.getCollisions() << "\n";
 }
 
+// 
 void FacilityManager::load(const std::string& path, const std::string& fileLabel,
                            const std::vector<std::string>& buildings) {
     std::ifstream in(path);
@@ -79,11 +84,13 @@ if (!reason.empty()) {
     printSummary(fileLabel, accepted, rejected);
 }
 
+// 
 void FacilityManager::printFacility(const Facility& f) const {
     std::cout << f.id << " | " << f.name << " | " << f.building
               << " | " << f.category << "\n";
 }
 
+// 
 void FacilityManager::displayAll() const {
     if (facilities.empty()) {
         std::cout << "No facilities are available.\nTotal facilities: 0\n";
@@ -98,6 +105,7 @@ std::cout << "\n=== All Facilities ===\n";
     std::cout << "Total facilities: " << facilities.size() << "\n";
 }
 
+// 
 void FacilityManager::searchById(const std::string& input) const {
     std::string id = toUpperStr(trim(input));
 
@@ -115,4 +123,73 @@ void FacilityManager::searchById(const std::string& input) const {
 
     std::cout << "Facility found:\n";
     printFacility(facilities[index]);
+}
+
+// 
+void FacilityManager::searchByName(const std::string& input) const {
+    std::string target = trim(input);
+    int matches = 0;
+    for (const Facility& f : facilities) {
+        if (equalsIgnoreCase(f.name, target)) {
+            printFacility(f);
+            matches++;
+        }
+    }
+    if (matches == 0) {
+        std::cout << "No facilities found with name '" << target << "'.\n";
+    }
+    std::cout << "Matches: " << matches << "\n";
+}
+
+// 
+void FacilityManager::searchByCategory(const std::string& input) const {
+    std::string target = trim(input);
+    int matches = 0;
+    for (const Facility& f : facilities) {
+        if (equalsIgnoreCase(f.category, target)) {
+            printFacility(f);
+            matches++;
+        }
+    }
+    if (matches == 0) {
+        std::cout << "No facilities found in category '" << target << "'.\n";
+    }
+    std::cout << "Matches: " << matches << "\n";
+}
+
+// 
+void FacilityManager::displayCategoryReport() const {
+    std::cout << "\n=== Facility Category Report ===\n";
+    if (facilities.empty()) {
+        std::cout << "No facilities are available.\nTotal: 0\n";
+        return;
+    }
+
+    std::vector<std::string> categories;
+    std::vector<int> counts;
+    for (const Facility& f : facilities) {
+        bool found = false;
+        for (size_t i = 0; i < categories.size(); i++) {
+            if (equalsIgnoreCase(categories[i], f.category)) {
+                counts[i]++;
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            categories.push_back(f.category);
+            counts.push_back(1);
+        }
+    }
+
+    double total = static_cast<double>(facilities.size());
+    std::cout << std::fixed << std::setprecision(1);
+    std::cout << std::left << std::setw(28) << "Category" << std::setw(8) << "Count" << "Percentage\n";
+    for (size_t i = 0; i < categories.size(); i++) {
+        std::cout << std::setw(28) << categories[i] << std::setw(8) << counts[i]
+                  << (counts[i] * 100.0 / total) << "%\n";
+    }
+    std::cout << std::setw(28) << "Total" << std::setw(8) << facilities.size() << "100.0%\n";
+    std::cout.unsetf(std::ios::fixed | std::ios::left);
+    std::cout << std::setprecision(6);
 }
