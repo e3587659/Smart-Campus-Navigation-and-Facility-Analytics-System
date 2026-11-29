@@ -43,3 +43,12 @@ Member B - Standalone Campus Graph Testing
 34 | Highest degree tie   | Connectivity report| Union, Science  | Union, Science  | PASS
 35 | Connected components | Connectivity report| 2 components    | 2 components    | PASS
 36 | Empty graph          | Connectivity report| 0 nodes/0 edges | 0 nodes/0 edges | PASS
+
+Member B - Final Application Integration Testing
+
+#  | Description        | Input          | Expected          | Actual            | Result
+37 | Campus graph       | Option 5       | Correct adjacency | Correct adjacency | PASS
+38 | Counts and degrees | Option 6       | 7 nodes/6 edges   | 7 nodes/6 edges   | PASS
+39 | BFS reachability   | 7, Library     | 6 of 7 buildings  | 6 of 7 buildings  | PASS
+40 | Shortest path      | 8, Library to Engineering Building | 3 connections | 3 connections | PASS
+41 | Connectivity report| Option 17      | 2 components      | 2 components      | PASS
