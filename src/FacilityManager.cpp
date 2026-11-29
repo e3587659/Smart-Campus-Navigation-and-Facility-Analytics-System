@@ -1,3 +1,4 @@
+//Loads and searches facilities
 
 #include "FacilityManager.h"
 #include "FileHelp.h"
@@ -8,7 +9,8 @@
 
 static const size_t FACILITY_FIELDS = 4;
 
-// 
+// Checks the ID looks like F001
+
 bool FacilityManager::isValidIdFormat(const std::string& id) {
     if (id.size() != 4 || id[0] != 'F') return false;
     for (size_t i = 1; i < id.size(); i++) {
@@ -17,7 +19,8 @@ bool FacilityManager::isValidIdFormat(const std::string& id) {
     return true;
 }
 
-// 
+// Shows load results and hash table stats
+
 void FacilityManager::printSummary(const std::string& fileLabel,
                                    int accepted, int rejected) const {
     std::cout << "Loaded " << fileLabel << ": " << accepted << " accepted, "
@@ -26,7 +29,7 @@ void FacilityManager::printSummary(const std::string& fileLabel,
               << ", collisions: " << idTable.getCollisions() << "\n";
 }
 
-// 
+//Reads the file and keeps the good lines
 void FacilityManager::load(const std::string& path, const std::string& fileLabel,
                            const std::vector<std::string>& buildings) {
     std::ifstream in(path);
@@ -58,7 +61,8 @@ void FacilityManager::load(const std::string& path, const std::string& fileLabel
         } else if (idTable.find(f[0]) != -1) {
             reason = "duplicate facility ID '" + toUpperStr(f[0]) + "'";
         }
-
+// Building input sees if its in Mike's list 
+        
         std::string officialBuilding;
         if (reason.empty()) {
             for (const std::string& b : buildings) {
@@ -68,7 +72,7 @@ void FacilityManager::load(const std::string& path, const std::string& fileLabel
                 reason = "unknown building '" + f[2] + "'";
             }
         }
-
+// Bad line: give an error and skip
 if (!reason.empty()) {
             printWarning(fileLabel, lineNumber, reason);
             rejected++;
@@ -84,13 +88,13 @@ if (!reason.empty()) {
     printSummary(fileLabel, accepted, rejected);
 }
 
-// 
+// Prints one facility
 void FacilityManager::printFacility(const Facility& f) const {
     std::cout << f.id << " | " << f.name << " | " << f.building
               << " | " << f.category << "\n";
 }
 
-// 
+//Prints all facilities
 void FacilityManager::displayAll() const {
     if (facilities.empty()) {
         std::cout << "No facilities are available.\nTotal facilities: 0\n";
@@ -105,7 +109,7 @@ std::cout << "\n=== All Facilities ===\n";
     std::cout << "Total facilities: " << facilities.size() << "\n";
 }
 
-// 
+// Finds a facility by ID by using the hash table
 void FacilityManager::searchById(const std::string& input) const {
     std::string id = toUpperStr(trim(input));
 
@@ -125,7 +129,7 @@ void FacilityManager::searchById(const std::string& input) const {
     printFacility(facilities[index]);
 }
 
-// 
+// Finds facilities by name and ignores capitals
 void FacilityManager::searchByName(const std::string& input) const {
     std::string target = trim(input);
     int matches = 0;
@@ -141,7 +145,7 @@ void FacilityManager::searchByName(const std::string& input) const {
     std::cout << "Matches: " << matches << "\n";
 }
 
-// 
+// Finds facilities by category and ignores capitals
 void FacilityManager::searchByCategory(const std::string& input) const {
     std::string target = trim(input);
     int matches = 0;
@@ -157,9 +161,10 @@ void FacilityManager::searchByCategory(const std::string& input) const {
     std::cout << "Matches: " << matches << "\n";
 }
 
-// 
+// Counts each category and shows the percent
 void FacilityManager::displayCategoryReport() const {
     std::cout << "\n=== Facility Category Report ===\n";
+    // No facilities: show 0, don't divide
     if (facilities.empty()) {
         std::cout << "No facilities are available.\nTotal: 0\n";
         return;
