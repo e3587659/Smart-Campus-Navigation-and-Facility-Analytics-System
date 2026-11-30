@@ -61,7 +61,7 @@ Member B: Mike Romero
 I worked on making the campus graph to store the buildings and their connections. I used BFS to find which buildings could be reached and the shortest path
 between buildings. I also made the connectivity report to show how connected the campus is and which buildings are isolated. One problem I ran into was 
 handling building names that didn't exist when searching for the shortest path, so I fixed it by making separate error messages. I tested everything on
-Codespaces and CELL to make sure my part worked properly.
+Codespaces and CELL to make sure my part worked properly. I also reviewed Marvellous's department tree code to understand how the departments are stored and how the different traversals work.
  
  
 Member C: Marvelous Ojeh
