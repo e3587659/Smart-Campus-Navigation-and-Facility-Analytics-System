@@ -1,5 +1,5 @@
-Category letter capitalization test: "computer lab" and "COMPUTER LAB" both can group for "Computer Lab".
-Line 6 is rejected because of an input of invalid building, so its category for "Food" cannot appear in the report.
+# Category letter capitalization test: "computer lab" and "COMPUTER LAB" both can group for "Computer Lab".
+#Line 6 is rejected because of an input of invalid building, so its category for "Food" cannot appear in the report.
 F001|Computer Lab A|Science Building|Computer Lab
 F002|Computer Lab B|Engineering Building|computer lab
 F003|Room 101|Library|Classroom
