@@ -1,4 +1,4 @@
-// 
+// Hash table class for facility IDs
 #ifndef FACILITY_HASH_TABLE_H
 #define FACILITY_HASH_TABLE_H
 
