@@ -1,3 +1,4 @@
+
 Smart Campus Navigation and Facility Analytics System
 CSCE 2110 - Project 2 (Final)
  
@@ -35,8 +36,7 @@ DIRECTORY LAYOUT
         empty/          empty data files
         categories/     categories with different capital letters
         ties/           tied shortest paths and tied highest degree
-    README.txt, design_document.txt, test_results.txt, CONTRIBUTIONS.txt,
-    CODE_REVIEW.txt
+    README.txt, design_document.txt, test_results.txt, CONTRIBUTIONS.txt
  
 HASH FUNCTION
     djb2: start at 5381, then hash = hash * 33 + character.
