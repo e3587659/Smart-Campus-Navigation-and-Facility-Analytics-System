@@ -1,5 +1,5 @@
 Milestone 1 Test Results
-
+ 
 #  | Input                  | Expected          | Actual            | Result
 1  | ./campus               | all files load    | all files load    | PASS
 2  | testdata/invalid       | bad lines warned  | bad lines warned  | PASS
@@ -20,11 +20,11 @@ Milestone 1 Test Results
 17 | preorder               | correct order     | correct order     | PASS
 18 | menu: abc, 42, blank   | error             | error             | PASS
 19 | 0                      | exits             | exits             | PASS
-
+ 
 Final Project Test Results
-
+ 
 Member B - Standalone Campus Graph Testing
-
+ 
 #  | Description          | Input              | Expected        | Actual          | Result
 20 | Graph counts         | Test graph         | 5 nodes/5 edges | 5 nodes/5 edges | PASS
 21 | Duplicate building   | "  library  "      | Rejected        | Rejected        | PASS
@@ -43,21 +43,21 @@ Member B - Standalone Campus Graph Testing
 34 | Highest degree tie   | Connectivity report| Union, Science  | Union, Science  | PASS
 35 | Connected components | Connectivity report| 2 components    | 2 components    | PASS
 36 | Empty graph          | Connectivity report| 0 nodes/0 edges | 0 nodes/0 edges | PASS
-
+ 
 Member B - Final Application Integration Testing
-
+ 
 #  | Description        | Input          | Expected          | Actual            | Result
 37 | Campus graph       | Option 5       | Correct adjacency | Correct adjacency | PASS
 38 | Counts and degrees | Option 6       | 7 nodes/6 edges   | 7 nodes/6 edges   | PASS
 39 | BFS reachability   | 7, Library     | 6 of 7 buildings  | 6 of 7 buildings  | PASS
 40 | Shortest path      | 8, Library to Engineering Building | 3 connections | 3 connections | PASS
 41 | Connectivity report| Option 17      | 2 components      | 2 components      | PASS
-
+ 
 Member B - UNT CELL Testing
-
+ 
 Environment: cell01-cse (Ubuntu 22.04.5 LTS)
 Compiler: g++ with C++17
-
+ 
 #  | Description        | Input          | Expected          | Actual            | Result
 42 | Compilation        | g++ -std=c++17 | No errors         | No errors         | PASS
 43 | File loading       | ./campus_app   | All 4 files load  | All 4 files load  | PASS
@@ -66,3 +66,58 @@ Compiler: g++ with C++17
 46 | BFS reachability   | 7, Library     | 6 of 7 buildings  | 6 of 7 buildings  | PASS
 47 | Shortest path      | 8, Library to Engineering Building | 3 connections | 3 connections | PASS
 48 | Connectivity report| Option 17      | 2 components      | 2 components      | PASS
+ 
+Final - Facilities, Tree, Reports, and Edge Case Tests (./campus with the Final menu)
+ 
+#  | Description               | Input                              | Expected                         | Actual                           | Result
+49 | Same name, 2 facilities   | 3, "Room 101"                      | F005 and F007, Matches: 2        | F005 and F007, Matches: 2        | PASS
+50 | Name search, any case     | 3, "room 205"                      | F009, Matches: 1                 | F009, Matches: 1                 | PASS
+51 | Name search, no match     | 3, "Nothing"                       | message, Matches: 0              | message, Matches: 0              | PASS
+52 | Category search, any case | 4, "COMPUTER LAB"                  | F004 and F006, Matches: 2        | F004 and F006, Matches: 2        | PASS
+53 | Category, outer spaces    | 4, "  classroom  "                 | F005, F007, F009, Matches: 3     | F005, F007, F009, Matches: 3     | PASS
+54 | Category search, no match | 4, "food"                          | message, Matches: 0              | message, Matches: 0              | PASS
+55 | Category report (sample)  | 16                                 | 6 categories, 20/10/10/20/30/10% | 6 categories, 20/10/10/20/30/10% | PASS
+56 | Category report, mixed case | testdata/categories, 16          | Computer Lab 3 (75.0%), Food not shown | Computer Lab 3 (75.0%), Food not shown | PASS
+57 | Category report, none     | testdata/empty, 16                 | none available, Total: 0         | none available, Total: 0         | PASS
+58 | Shortest path             | 8, Library to Engineering Building | 4 buildings, 3 connections       | 4 buildings, 3 connections       | PASS
+59 | Path tie (sample)         | 8, library to gym                  | via Student Union, 2             | via Student Union, 2             | PASS
+60 | Path tie (own file)       | testdata/ties, 8, Hall A to Hall D | via Hall B, 2                    | via Hall B, 2                    | PASS
+61 | Path same building        | 8, Library to Library              | Library, 0 connections           | Library, 0 connections           | PASS
+62 | Path, unknown start       | 8, Mars to Library                 | error names Mars                 | error names Mars                 | PASS
+63 | Path, unknown destination | 8, Library to Moon                 | error names Moon                 | error names Moon                 | PASS
+64 | Path, no route            | 8, Library to Observatory          | no path message                  | no path message                  | PASS
+65 | Postorder                 | 13                                 | CS, EE, CoE, Math, Physics, CoS, University | same              | PASS
+66 | Level-order               | 14                                 | University, CoE, CoS, CS, EE, Math, Physics | same              | PASS
+67 | Statistics (sample)       | 15                                 | 7 total, 4 leaves, height 2      | 7 total, 4 leaves, height 2      | PASS
+68 | Statistics, empty tree    | testdata/missing, 15               | 0, 0, height N/A                 | 0, 0, height N/A                 | PASS
+69 | Statistics, root only     | testdata/missing, 9 University, 15 | 1 total, 1 leaf, height 0        | 1 total, 1 leaf, height 0        | PASS
+70 | Connectivity (sample)     | 17                                 | 7, 6, Student Union (3), Observatory, 2 components | same     | PASS
+71 | Connectivity, degree tie  | testdata/ties, 17                  | all 4 halls tied at 2, None isolated, 1 component | same      | PASS
+72 | Connectivity, empty       | testdata/empty, 17                 | 0 buildings, 0 connections       | 0 buildings, 0 connections       | PASS
+73 | Empty files               | testdata/empty                     | all 0 accepted, no crash         | all 0 accepted, no crash         | PASS
+74 | Empty required field      | testdata/invalid "F005||Gym|..."   | rejected, empty field            | rejected, empty field            | PASS
+75 | Self-connection           | testdata/invalid "Gym|Gym"         | rejected, self-connection        | rejected, self-connection        | PASS
+76 | Duplicate dept, case      | testdata/invalid "college of science" | rejected, duplicate           | rejected, duplicate              | PASS
+77 | Windows line endings      | testdata/invalid (CRLF files)      | loads correctly                  | loads correctly                  | PASS
+78 | Spaces, lowercase ID      | testdata/invalid "f001 | Main Desk | library" | stored F001, Main Desk, Library | stored F001, Main Desk, Library | PASS
+79 | # inside a name           | testdata/invalid "Room #1"         | accepted as a facility           | accepted as a facility           | PASS
+80 | Menu numbers              | 0 to 17                            | all 17 options + exit work       | all 17 options + exit work       | PASS
+81 | Bad menu input            | "abc", blank, "99"                 | error, back to menu              | error, back to menu              | PASS
+82 | Blank name                | 3, blank                           | error, back to menu              | error, back to menu              | PASS
+ 
+Member A - UNT CELL Testing (cell01-cse, Ubuntu 22.04.5 LTS)
+ 
+Automated tests: bash run_tests.sh
+Result: Build: PASS -- Passed: 40, Failed: 0
+(Covers facilities, hash collisions, graph, BFS, shortest path, tree,
+traversals, statistics, reports, menu input, and file loading.)
+ 
+Memory check (Valgrind on CELL)
+Command: valgrind --leak-check=full ./campus < input.txt
+Input: menu options 1, 11, 15, then 0
+HEAP SUMMARY:
+    in use at exit: 0 bytes in 0 blocks
+    total heap usage: 480 allocs, 480 frees, 136,896 bytes allocated
+All heap blocks were freed -- no leaks are possible
+ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+Result: PASS
