@@ -15,7 +15,7 @@ Contributions:
  
 Member B Contributions Report
  
-Name: Mike Romero  
+Name: Mike Romero
 Role: Member B - Campus Graph & Navigation
  
 Contributions:
@@ -30,10 +30,12 @@ Contributions:
 -Tested duplicate buildings, duplicate connections, empty inputs, and unreachable buildings.
 -Verified all five graph features through the final application after my teammates added their parts.
 -Updated the test results document with standalone and final integration testing results.
+-Successfully compiled and ran the entire project on the UNT CELL machine.
+-Tested all five graph features on CELL and verified that the results matched the previous tests in GitHub Codespaces.
  
  
-Name: Marvelous 
-Role: Member C 
+Name: Marvelous
+Role: Member C
  
 Contributions:
 - Built the department tree.
@@ -53,12 +55,12 @@ INDIVIDUAL REFLECTIONS
  
 Member A: Mia Mendez
 I integrated a hash table into the program for quick search to help find the facility file readers, and
-the ID, name, and category searches. I then made the categor report for an easier view of the facilities available in each category and worked on making
+the ID, name, and category searches. I then made the category report for an easier view of the facilities available in each category and worked on making
 the final menu. I also viewed Mike's code to see if the shortest path and connectivity report he made would connect to the facilities data smoothly.
-The one problem I ran into was making the capital letters used in the names for the facilities group into the same category regardless of capitalization. 
+The one problem I ran into was making the capital letters used in the names for the facilities group into the same category regardless of capitalization.
+
  
 Member B:
-
+ 
  
 Member C:
-
