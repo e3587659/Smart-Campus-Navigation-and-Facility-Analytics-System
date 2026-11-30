@@ -1,23 +1,23 @@
 Project 2: Smart Campus Navigation & Facility Analytics
 Member A Contributions Report
-
-
+ 
+ 
 Name: Mia Mendez
 Role: Member A - Facility Management & Hash Table Analytics
-
+ 
 Contributions:
 - Built the custom hash table, as well as the facility data structure
 - Made the file reader and tested it to see if invalid data would go through and output an error.
 - Implemented a feature to do name searches as well as search for IDs
 - Created the category report function
 - Added to the main menu and conducted testing.
-
-
+ 
+ 
 Member B Contributions Report
-
+ 
 Name: Mike Romero  
 Role: Member B - Campus Graph & Navigation
-
+ 
 Contributions:
 -Built the campus graph to store buildings and their connections.
 -Made a function to find which buildings can be reached using BFS.
@@ -30,18 +30,35 @@ Contributions:
 -Tested duplicate buildings, duplicate connections, empty inputs, and unreachable buildings.
 -Verified all five graph features through the final application after my teammates added their parts.
 -Updated the test results document with standalone and final integration testing results.
--Successfully compiled and ran the entire project on the UNT CELL machine.
--Tested all five graph features on CELL and verified that the results matched the previous tests in GitHub Codespaces.
-
-
+ 
+ 
 Name: Marvelous 
 Role: Member C 
-
+ 
 Contributions:
 - Built the department tree.
 - Added loading of departments.txt.
 - Made add department and search department.
 - Made the hierarchy display and preorder traversal.
-
+- Added postorder and level-order traversals and department statistics.
+ 
 Shared Work
 - main.cpp menu, FileHelp, test data, README, design document, test results
+ 
+Code Review
+- Member A (Mia) reviewed Member B's (Mikes) Campus Graph code in CODE_REVIEW.txt
+ 
+ 
+INDIVIDUAL REFLECTIONS
+ 
+Member A: Mia Mendez
+I integrated a hash table into the program for quick search to help find the facility file readers, and
+the ID, name, and category searches. I then made the categor report for an easier view of the facilities available in each category and worked on making
+the final menu. I also viewed Mike's code to see if the shortest path and connectivity report he made would connect to the facilities data smoothly.
+The one problem I ran into was making the capital letters used in the names for the facilities group into the same category regardless of capitalization. 
+ 
+Member B:
+
+ 
+Member C:
+
