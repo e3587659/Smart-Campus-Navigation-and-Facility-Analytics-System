@@ -47,10 +47,6 @@ Contributions:
 Shared Work
 - main.cpp menu, FileHelp, test data, README, design document, test results
  
-Code Review
-- Member A (Mia) reviewed Member B's (Mikes) Campus Graph code in CODE_REVIEW.txt
- 
- 
 INDIVIDUAL REFLECTIONS
  
 Member A: Mia Mendez
@@ -58,7 +54,8 @@ I integrated a hash table into the program for quick search to help find the fac
 the ID, name, and category searches. I then made the category report for an easier view of the facilities available in each category and worked on making
 the final menu. I also viewed Mike's code to see if the shortest path and connectivity report he made would connect to the facilities data smoothly.
 The one problem I ran into was making the capital letters used in the names for the facilities group into the same category regardless of capitalization.
-
+I fixed it by comparing the categories while ignoring capital letters, so they group together under the first spelling.
+ 
  
 Member B: Mike Romero
 I worked on making the campus graph to store the buildings and their connections. I used BFS to find which buildings could be reached and the shortest path
