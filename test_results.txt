@@ -52,3 +52,17 @@ Member B - Final Application Integration Testing
 39 | BFS reachability   | 7, Library     | 6 of 7 buildings  | 6 of 7 buildings  | PASS
 40 | Shortest path      | 8, Library to Engineering Building | 3 connections | 3 connections | PASS
 41 | Connectivity report| Option 17      | 2 components      | 2 components      | PASS
+
+Member B - UNT CELL Testing
+
+Environment: cell01-cse (Ubuntu 22.04.5 LTS)
+Compiler: g++ with C++17
+
+#  | Description        | Input          | Expected          | Actual            | Result
+42 | Compilation        | g++ -std=c++17 | No errors         | No errors         | PASS
+43 | File loading       | ./campus_app   | All 4 files load  | All 4 files load  | PASS
+44 | Campus graph       | Option 5       | Correct adjacency | Correct adjacency | PASS
+45 | Counts and degrees | Option 6       | 7 nodes/6 edges   | 7 nodes/6 edges   | PASS
+46 | BFS reachability   | 7, Library     | 6 of 7 buildings  | 6 of 7 buildings  | PASS
+47 | Shortest path      | 8, Library to Engineering Building | 3 connections | 3 connections | PASS
+48 | Connectivity report| Option 17      | 2 components      | 2 components      | PASS
