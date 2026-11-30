@@ -1,0 +1,4 @@
+Hall A|Hall B
+Hall A|Hall C
+Hall B|Hall D
+Hall C|Hall D
