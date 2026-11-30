@@ -1,4 +1,4 @@
--Building A|Building B-
+# Building A|Building B-
 
 Library|Student Union
 Library|Business Building
