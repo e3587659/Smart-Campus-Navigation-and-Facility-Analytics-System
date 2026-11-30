@@ -1,44 +1,62 @@
-Project 2 Design Document
-
+Project 2 Design Document (Final)
+ 
 CLASSES USED
-
+ 
 Main.cpp was made to handle the loading of the files in the repository and run the menu.
-
+ 
 FileHelp was made to trim spaces, change cases, and split lines when using '|'.
-
+ 
 FacilityHashTable was made for facility IDs and searching.
-
+ 
 FacilityManager keeps track of the facility data and the file reader. The manager checks if there is an error in the data and catches the errors with an explanation of each one.
-
+ 
 CampusGraph helps to store buildings and their connections and uses BFS.
-
+ 
 DepartmentTree is the department hierarchy tree.
-
+ 
 HASH FUNCTION
-
+ 
 djb2: start at 5381, then for each character of the uppercase ID,
 hash = hash * 33 + character. Bucket = hash % capacity.
-
+ 
 COLLISION STRATEGY
-
+ 
 Separate chaining: the custom hash table uses a linked list in each bucket. We chose it because the lists can grow, so the table never fills up.
-
+ 
 CAPACITY
-
+ 
 101 buckets, set in FacilityHashTable::DEFAULT_CAPACITY.
-
+ 
 COLLISION COUNT
-
+ 
 A collision is counted when an accepted ID goes into a bucket that already has an entry. Invalid IDs and duplicate IDs are rejected first, so they are not counted. Test: F001, F033, and F065 share a bucket = 2 collisions.
-
+ 
 FILE VALIDATION
-
+ 
 Facilities must be associated with building names from buildings.txt. The file reader rejects invalid IDs, duplicates, unknown buildings, and lines with the wrong number of fields.
-
+ 
 GRAPH
-
+ 
 Adjacency list, because it grows as needed and keeps buildings and neighbors in insertion order. Each connection is stored on both buildings but counted once.
-
+ 
 TREE
-
+ 
 Each department has a parent pointer and a list of children, so a department can have any number of children.
+ 
+NAME AND CATEGORY SEARCH
+ 
+Name and category search go through the facility list in file order and compare the full name or category, ignoring capital letters and extra spaces. ID search still uses only the hash table.
+ 
+BFS AND SHORTEST PATH
+ 
+BFS uses a queue and marks each building visited when it is added to the queue. Shortest path also saves where each building was reached from, then traces back from the destination. Ties follow file order, so Library to Gym goes through Student Union.
+ 
+TREE TRAVERSALS
+ 
+Preorder and postorder use recursion. Level-order uses a queue. When the program ends, the destructor deletes every node.
+ 
+REPORTS
+ 
+Category report: counts each category, ignoring capital letters and keeping the first spelling, and shows the percent with one decimal. If there are no facilities, it shows Total: 0 and does not divide.
+ 
+Connectivity report: shows total buildings and connections, every building tied for the highest degree, isolated buildings, and the number of connected components.
