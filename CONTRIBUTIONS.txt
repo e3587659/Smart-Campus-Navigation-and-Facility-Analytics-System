@@ -30,6 +30,8 @@ Contributions:
 -Tested duplicate buildings, duplicate connections, empty inputs, and unreachable buildings.
 -Verified all five graph features through the final application after my teammates added their parts.
 -Updated the test results document with standalone and final integration testing results.
+-Successfully compiled and ran the entire project on the UNT CELL machine.
+-Tested all five graph features on CELL and verified that the results matched the previous tests in GitHub Codespaces.
 
 
 Name: Marvelous 
