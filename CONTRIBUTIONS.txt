@@ -65,4 +65,6 @@ Codespaces and CELL to make sure my part worked properly.
  
  
 Member C: Marvelous Ojeh
-I built the department tree which handles loading school departments, looking them up by name, showing the tree order, running traversals, and counting totals, leaves, and tree height. While working on it, I ran into a bug where the program could leave leftover memory behind or miss edge cases like duplicate names and unknown parents when adding departments. I fixed it by checking names and parents carefully and making sure the destructor cleans up all the tree nodes from memory when the program finishes.
+I built the department tree which handles loading school departments, looking them up by name, showing the tree order, running traversals, and counting totals, leaves, and tree height. 
+While working on it, I ran into a bug where the program could leave leftover memory behind or miss edge cases like duplicate names and unknown parents when adding departments. 
+I fixed it by checking names and parents carefully and making sure the destructor cleans up all the tree nodes from memory when the program finishes.
