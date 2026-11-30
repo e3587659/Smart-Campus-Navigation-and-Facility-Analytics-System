@@ -79,7 +79,7 @@ int DepartmentTree::getDepth(const DepartmentNode* target) const {
     return depth;
 }
 
-// Validates and inserts a department record. Sets errorReason if rejected.
+// Validates and inserts a department record from departments.txt. Sets errorReason if rejected.
 bool DepartmentTree::loadRecord(const std::string& deptName, const std::string& parentName, std::string& errorReason) {
     std::string deptKey = normalizeKey(deptName);
     if (deptKey.empty()) {
