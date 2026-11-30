@@ -1,4 +1,4 @@
-
+// Loads the files and runs the menu for all three members
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -11,7 +11,7 @@
 static const int MENU_MIN = 0;
 static const int MENU_MAX = 17;
 
-// 
+// Shows the menu
 static void displayMenu() {
     std::cout << "\n===== Smart Campus Navigation =====\n"
               << "1. View all facilities\n"
@@ -35,7 +35,7 @@ static void displayMenu() {
               << "Enter choice: ";
 }
 
-// 
+// Reads the menu number amd helps to catches bad input
 static int readMenuChoice() {
     std::string line;
     if (!std::getline(std::cin, line)) return -2;
@@ -59,7 +59,7 @@ static int readMenuChoice() {
     return std::stoi(line);
 }
 
-// 
+// Reads a name and rejects blanks
 static bool readName(const std::string& prompt, std::string& out) {
     std::cout << prompt;
     if (!std::getline(std::cin, out)) out = "";
@@ -71,7 +71,7 @@ static bool readName(const std::string& prompt, std::string& out) {
     return true;
 }
 
-// 
+// Sends departments.txt to Marvelous's tree
 static void loadDepartments(DepartmentTree& tree, const std::string& path, const std::string& fileLabel) {
     std::ifstream in(path);
     if (!in) {
@@ -102,7 +102,7 @@ static void loadDepartments(DepartmentTree& tree, const std::string& path, const
     std::cout << "Loaded " << fileLabel << ": " << accepted << " accepted, " << rejected << " rejected\n";
 }
 
-// 
+// Loads everything so the menu runs
 int main(int argc, char* argv[]) {
     std::string dataDir = (argc > 1) ? argv[1] : "data";
     if (!dataDir.empty() && dataDir.back() == '/') dataDir.pop_back();
