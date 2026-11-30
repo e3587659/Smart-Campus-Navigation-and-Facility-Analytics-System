@@ -25,6 +25,11 @@ Contributions:
 -Built a connectivity report to show building connections and isolated buildings.
 -Added my features to the main menu and connected the building data files.
 -Tested my functions to make sure they worked correctly and pushed everything to GitHub.
+-Improved error handling for invalid starting and destination buildings.
+-Created a separate test file to test my graph functions independently.
+-Tested duplicate buildings, duplicate connections, empty inputs, and unreachable buildings.
+-Verified all five graph features through the final application after my teammates added their parts.
+-Updated the test results document with standalone and final integration testing results.
 
 
 Name: Marvelous 
