@@ -1,4 +1,4 @@
-// 
+// // Facility record and FacilityManager class
 #ifndef FACILITY_MANAGER_H
 #define FACILITY_MANAGER_H
 
